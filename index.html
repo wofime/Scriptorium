@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:;">
+  <title>Scriptorium - L'Atelier de l'Ecrivain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Spectral:ital,wght@0,300;0,500;0,700;1,300;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/lists.css">
+  <link rel="stylesheet" href="css/misc.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body data-theme="light">
+
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <input type="file" id="importInput" class="hidden-input" accept=".json">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">Scriptorium</div>
+      <div class="logo-subtitle">L'atelier de l'ecrivain</div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="sidebar-btn" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export
+      </button>
+      <button class="sidebar-btn" id="importBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Import
+      </button>
+      <button class="sidebar-btn full-width" id="undoBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7v6h6"/>
+          <path d="M3 13a9 9 0 1 0 2.83-6.36L3 7"/>
+        </svg>
+        Annuler
+      </button>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">Monde</div>
+      <button class="nav-item active" data-section="characters">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+        </svg>
+        Personnages
+      </button>
+      <button class="nav-item" data-section="places">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Lieux
+      </button>
+      <button class="nav-item" data-section="objects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+          <polyline points="2 17 12 22 22 17"/>
+          <polyline points="2 12 12 17 22 12"/>
+        </svg>
+        Objets
+      </button>
+      <button class="nav-item" data-section="powers">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+        Pouvoirs
+      </button>
+      <button class="nav-item" data-section="summons">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+        Invocations
+      </button>
+      <button class="nav-item" data-section="encyclopedia">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        Encyclopedie
+      </button>
+      <button class="nav-item" data-section="glossary">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        Glossaire
+      </button>
+
+      <div class="nav-label">Histoire</div>
+      <button class="nav-item" data-section="chapters">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Chronologie
+      </button>
+    </nav>
+
+  </aside>
+
+  <!-- ===== Contenu principal ===== -->
+  <main class="main-content" id="mainContent">
+    <div class="top-bar">
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Rechercher..." aria-label="Rechercher">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="secretsToggleBtn" title="Masquer/Afficher les secrets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="focusModeBtn" title="Mode Focus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Personnages -->
+    <section class="section active" id="charactersSection">
+      <header class="content-header">
+        <h1 class="page-title">Personnages</h1>
+        <p class="page-subtitle">Les ames de votre histoire</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="characterFormContainer">
+          <h2 class="form-title" id="characterFormTitle">Nouveau personnage</h2>
+          <form id="characterForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" id="charName" class="form-input" placeholder="Nom">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Role</label>
+              <select id="charRole" class="form-select">
+                <option value="">Choisir...</option>
+                <option value="Protagoniste">Protagoniste</option>
+                <option value="Antagoniste">Antagoniste</option>
+                <option value="Secondaire">Secondaire</option>
+                <option value="Figurant">Figurant</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Race</label>
+              <input type="text" id="charRace" class="form-input" placeholder="Humain, Elfe...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Lieu de vie</label>
+              <select id="charPlace" class="form-select"><option value="">Aucun</option></select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Traits</label>
+              <input type="text" id="charTraits" class="form-input" placeholder="Courageux, Loyal...">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Pouvoirs</label>
+              <div class="check-list" id="charPowers"></div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Invocations</label>
+              <div class="check-list" id="charSummons"></div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Apparait dans les arcs</label>
+              <div class="check-list" id="charArcs"></div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="charDescription" class="form-textarea" placeholder="Histoire, motivations..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="charSecret" class="form-textarea" placeholder="Informations cachees, spoilers..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="cards-grid" id="charactersGrid"></div>
+        <div class="empty-state" id="charactersEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          </svg>
+          <h3 class="empty-title">Aucun personnage</h3>
+          <p class="empty-text">Creez vos premiers protagonistes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lieux -->
+    <section class="section" id="placesSection">
+      <header class="content-header">
+        <h1 class="page-title">Lieux</h1>
+        <p class="page-subtitle">La geographie de votre monde</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="placeFormContainer">
+          <h2 class="form-title" id="placeFormTitle">Nouveau lieu</h2>
+          <form id="placeForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" id="placeName" class="form-input" placeholder="Nom du lieu">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select id="placeType" class="form-select">
+                <option value="">Choisir...</option>
+                <option value="Village">Village</option>
+                <option value="Ville">Ville</option>
+                <option value="Chateau">Chateau</option>
+                <option value="Foret">Foret</option>
+                <option value="Planete">Planete</option>
+                <option value="Royaume">Royaume</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="placeDescription" class="form-textarea" placeholder="Atmosphere, histoire..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="placeSecret" class="form-textarea" placeholder="Secrets du lieu..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelPlaceEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="cards-grid" id="placesGrid"></div>
+        <div class="empty-state" id="placesEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <h3 class="empty-title">Aucun lieu</h3>
+          <p class="empty-text">Cartographiez votre univers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Objets -->
+    <section class="section" id="objectsSection">
+      <header class="content-header">
+        <h1 class="page-title">Objets</h1>
+        <p class="page-subtitle">Artefacts et items importants</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="objectFormContainer">
+          <h2 class="form-title" id="objectFormTitle">Nouvel objet</h2>
+          <form id="objectForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" id="objectName" class="form-input" placeholder="Nom de l'objet">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Type</label>
+              <select id="objectType" class="form-select">
+                <option value="">Choisir...</option>
+                <option value="Arme">Arme</option>
+                <option value="Armure">Armure</option>
+                <option value="Document">Document</option>
+                <option value="Potion">Potion</option>
+                <option value="Artefact">Artefact</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Proprietaire</label>
+              <select id="objectOwner" class="form-select"><option value="">Inconnu</option></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Localisation</label>
+              <select id="objectLocation" class="form-select"><option value="">Inconnue</option></select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Apparait dans les arcs</label>
+              <div class="check-list" id="objectArcs"></div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="objectDescription" class="form-textarea" placeholder="Pouvoirs, histoire..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="objectSecret" class="form-textarea" placeholder="Secrets de l'objet..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelObjectEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="cards-grid" id="objectsGrid"></div>
+        <div class="empty-state" id="objectsEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <h3 class="empty-title">Aucun objet</h3>
+          <p class="empty-text">Ajoutez vos artefacts.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pouvoirs -->
+    <section class="section" id="powersSection">
+      <header class="content-header">
+        <h1 class="page-title">Pouvoirs</h1>
+        <p class="page-subtitle">Capacites et dons de votre univers</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="powerFormContainer">
+          <h2 class="form-title" id="powerFormTitle">Nouveau pouvoir</h2>
+          <form id="powerForm" class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Nom</label>
+              <input type="text" id="powerName" class="form-input" placeholder="Nom du pouvoir">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="powerDescription" class="form-textarea" placeholder="Effets, limites, conditions..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="powerSecret" class="form-textarea" placeholder="Secrets du pouvoir..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelPowerEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="cards-grid" id="powersGrid"></div>
+        <div class="empty-state" id="powersEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <h3 class="empty-title">Aucun pouvoir</h3>
+          <p class="empty-text">Ajoutez les pouvoirs de vos personnages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Invocations -->
+    <section class="section" id="summonsSection">
+      <header class="content-header">
+        <h1 class="page-title">Invocations</h1>
+        <p class="page-subtitle">Creatures et entites invoquees</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="summonFormContainer">
+          <h2 class="form-title" id="summonFormTitle">Nouvelle invocation</h2>
+          <form id="summonForm" class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">Nom</label>
+              <input type="text" id="summonName" class="form-input" placeholder="Nom de l'invocation">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="summonDescription" class="form-textarea" placeholder="Apparence, capacites, conditions d'invocation..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="summonSecret" class="form-textarea" placeholder="Secrets de l'invocation..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelSummonEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="cards-grid" id="summonsGrid"></div>
+        <div class="empty-state" id="summonsEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <h3 class="empty-title">Aucune invocation</h3>
+          <p class="empty-text">Ajoutez vos invocations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Encyclopedie -->
+    <section class="section" id="encyclopediaSection">
+      <header class="content-header">
+        <h1 class="page-title">Encyclopedie</h1>
+        <p class="page-subtitle">Races et langues de votre monde</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="encyclopediaFormContainer">
+          <h2 class="form-title" id="encyclopediaFormTitle">Nouvelle fiche</h2>
+          <form id="encyclopediaForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Titre</label>
+              <input type="text" id="encyTitle" class="form-input" placeholder="Nom">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Categorie</label>
+              <select id="encyCategory" class="form-select">
+                <option value="race">Race</option>
+                <option value="langue">Langue</option>
+                <option value="typelieu">Type de lieu</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="encyDescription" class="form-textarea" placeholder="Details..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <div class="secret-section">
+                <textarea id="encySecret" class="form-textarea" placeholder="Secrets..." style="min-height:48px;"></textarea>
+                <label class="form-label">Zone secrete (optionnel)</label>
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelEncyEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="encyclopedia-list" id="encyclopediaList"></div>
+        <div class="empty-state" id="encyclopediaEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <h3 class="empty-title">Encyclopedie vide</h3>
+          <p class="empty-text">Documentez votre monde.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossaire -->
+    <section class="section" id="glossarySection">
+      <header class="content-header">
+        <h1 class="page-title">Glossaire</h1>
+        <p class="page-subtitle">Votre dictionnaire personnel</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container" id="glossaryFormContainer">
+          <h2 class="form-title" id="glossaryFormTitle">Nouveau terme</h2>
+          <form id="glossaryForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Terme</label>
+              <input type="text" id="glossaryTerm" class="form-input" placeholder="Mot invente">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Categorie</label>
+              <select id="glossaryCat" class="form-select">
+                <option value="Langue">Langue</option>
+                <option value="Tech">Technologie</option>
+                <option value="Argot">Argot</option>
+                <option value="Magie">Magie</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Definition</label>
+              <textarea id="glossaryDef" class="form-textarea" placeholder="Signification..."></textarea>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelGlossaryEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="glossary-list" id="glossaryList"></div>
+        <div class="empty-state" id="glossaryEmpty">
+          <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <h3 class="empty-title">Glossaire vide</h3>
+          <p class="empty-text">Documentez votre vocabulaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chronologie -->
+    <section class="section" id="chaptersSection">
+      <header class="content-header">
+        <h1 class="page-title">Chronologie</h1>
+        <p class="page-subtitle">Structurez votre recit</p>
+      </header>
+      <div class="content-body">
+        <div class="form-container arc-bar" id="arcFormContainer">
+          <h2 class="form-title" id="arcFormTitle">Nouvel arc</h2>
+          <form id="arcForm" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Nom de l'arc</label>
+              <input type="text" id="arcTitle" class="form-input" placeholder="Arc 1, Arc du Palais...">
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label">Description</label>
+              <textarea id="arcDescription" class="form-textarea" placeholder="Resume de l'arc..." style="min-height:48px;"></textarea>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" id="cancelArcEditBtn" style="display:none;">Annuler</button>
+            </div>
+          </form>
+        </div>
+        <div class="encyclopedia-list arc-bar" id="arcsList"></div>
+
+        <div class="chapters-layout">
+          <div class="chapters-list" id="chaptersList"><div class="nav-label">Chapitres</div></div>
+          <div class="chapter-content">
+            <div class="form-group" style="margin-bottom:0.8rem;">
+              <label class="form-label">Arc de ce chapitre</label>
+              <select id="chapterArc" class="form-select"><option value="">Aucun arc</option></select>
+            </div>
+            <div class="form-container" id="noteFormContainer">
+              <h2 class="form-title" id="noteFormTitle">Ajouter un evenement</h2>
+              <form id="noteForm">
+                <div class="form-grid" style="margin-bottom:0.6rem;">
+                  <div class="form-group">
+                    <label class="form-label">Type</label>
+                    <select id="noteCategory" class="form-select">
+                      <option value="intrigue">Intrigue</option>
+                      <option value="lore">Lore</option>
+                      <option value="idee">Idee</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:0.6rem;">
+                  <label class="form-label">Contenu</label>
+                  <textarea id="noteText" class="form-textarea" placeholder="Evenement ou note..." required></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <div class="secret-section">
+                    <textarea id="noteSecret" class="form-textarea" placeholder="Informations cachees..." style="min-height:42px;"></textarea>
+                    <label class="form-label">Zone secrete (optionnel)</label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Ajouter</button>
+              </form>
+            </div>
+            <div class="notes-list" id="notesList"></div>
+            <div class="empty-state" id="notesEmpty">
+              <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              </svg>
+              <h3 class="empty-title">Chapitre vide</h3>
+              <p class="empty-text">Selectionnez ou creez un chapitre.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">
+    <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    <span id="toastMessage"></span>
+  </div>
+
+
+  <!-- Scripts (l'ordre compte : ils partagent la meme portee globale) -->
+  <script src="js/core/state.js"></script>
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/dialog.js"></script>
+  <script src="js/ui/ui.js"></script>
+  <script src="js/core/data-io.js"></script>
+  <script src="js/core/helpers.js"></script>
+  <script src="js/render/characters.js"></script>
+  <script src="js/render/places.js"></script>
+  <script src="js/render/objects.js"></script>
+  <script src="js/render/encyclopedia.js"></script>
+  <script src="js/render/glossary.js"></script>
+  <script src="js/render/chapters.js"></script>
+  <script src="js/render/notes.js"></script>
+  <script src="js/render/powers-summons.js"></script>
+  <script src="js/render/arcs.js"></script>
+  <script src="js/render/render-all.js"></script>
+  <script src="js/handlers/characters.js"></script>
+  <script src="js/handlers/places.js"></script>
+  <script src="js/handlers/objects.js"></script>
+  <script src="js/handlers/encyclopedia.js"></script>
+  <script src="js/handlers/glossary.js"></script>
+  <script src="js/handlers/powers-summons.js"></script>
+  <script src="js/handlers/arcs.js"></script>
+  <script src="js/handlers/notes.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

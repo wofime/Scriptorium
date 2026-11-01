@@ -1,0 +1,83 @@
+/* Chronologie : chapitres et notes */
+
+/* ===== Chronologie ===== */
+.chapters-layout { display: grid; grid-template-columns: 190px 1fr; gap: 1.1rem; }
+.chapters-list {
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 0.8rem;
+  height: fit-content;
+  border: 1px solid var(--border-light);
+}
+.chapter-item {
+  padding: 0.48rem 0.65rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.18s;
+  margin-bottom: 0.22rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--fg-secondary);
+  font-size: 0.85rem;
+}
+.chapter-item:hover { background: rgba(201, 162, 39, 0.08); }
+.chapter-item.active { background: rgba(201, 162, 39, 0.12); color: var(--accent-gold); font-weight: 500; }
+.chapter-count { font-size: 0.7rem; color: var(--fg-muted); }
+.add-chapter-btn { width: 100%; margin-top: 0.35rem; padding: 0.42rem; font-size: 0.8rem; }
+
+.notes-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.note-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  box-shadow: 0 1px 6px var(--shadow-warm);
+  transition: all 0.18s ease;
+  cursor: grab;
+}
+.note-item.dragging { opacity: 0.5; transform: scale(0.98); }
+.note-item.drag-over { border-color: var(--accent-gold); }
+.note-number {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-copper));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Spectral', serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  flex-shrink: 0;
+}
+.note-content { flex: 1; min-width: 0; }
+.note-category {
+  display: inline-block;
+  padding: 0.07rem 0.32rem;
+  border-radius: 3px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.22rem;
+}
+.note-category.intrigue { background: var(--cat-intrigue-bg); color: var(--cat-intrigue); }
+.note-category.lore { background: var(--cat-lore-bg); color: var(--cat-lore); }
+.note-category.idee { background: var(--cat-idee-bg); color: var(--cat-idee); }
+.note-text { color: var(--fg-secondary); line-height: 1.44; font-size: 0.88rem; }
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-light);
+}
+.note-date { font-size: 0.7rem; color: var(--fg-muted); font-style: italic; }
+.drag-handle { opacity: 0.25; transition: opacity 0.18s; cursor: grab; padding: 0.22rem; }
+.drag-handle:hover { opacity: 0.65; }
+.drag-handle svg { width: 10px; height: 10px; color: var(--fg-muted); }

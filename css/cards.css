@@ -1,0 +1,134 @@
+/* Cartes, tags, blocs secrets floutes */
+
+/* ===== Cards ===== */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem; }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow-warm);
+  transition: all 0.28s ease;
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-copper));
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 5px 16px var(--shadow-warm); }
+.card:hover::before { opacity: 1; }
+
+.card-progress { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; }
+.card-progress svg { transform: rotate(-90deg); }
+.card-progress-bg { fill: none; stroke: var(--border-light); stroke-width: 2.5; }
+.card-progress-fill {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s ease;
+}
+.card-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+
+.card-header {
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 42px;
+}
+.card-name { font-family: 'Spectral', serif; font-size: 1.05rem; font-weight: 600; color: var(--fg-primary); }
+.card-tag {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  background: rgba(201, 162, 39, 0.1);
+  color: var(--accent-sepia);
+  border-radius: 16px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  margin-top: 0.12rem;
+}
+.card-actions { display: flex; gap: 0.22rem; }
+.card-body { padding: 0.7rem 0.95rem; }
+.card-section { margin-bottom: 0.55rem; }
+.card-section:last-child { margin-bottom: 0; }
+.card-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  margin-bottom: 0.12rem;
+}
+.card-text { color: var(--fg-secondary); line-height: 1.44; font-size: 0.85rem; }
+
+.link-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18rem;
+  padding: 0.12rem 0.38rem;
+  background: rgba(45, 90, 74, 0.08);
+  color: var(--cat-lore);
+  border-radius: 3px;
+  font-size: 0.7rem;
+  margin-right: 0.22rem;
+  margin-bottom: 0.22rem;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.link-tag:hover { background: rgba(45, 90, 74, 0.14); }
+.link-tag svg { width: 9px; height: 9px; }
+
+.traits-list { display: flex; flex-wrap: wrap; gap: 0.22rem; }
+.trait-tag {
+  padding: 0.1rem 0.38rem;
+  background: rgba(44, 36, 24, 0.05);
+  color: var(--fg-secondary);
+  border-radius: 3px;
+  font-size: 0.7rem;
+}
+[data-theme="dark"] .trait-tag { background: rgba(232, 223, 211, 0.05); }
+
+.secret-block {
+  position: relative;
+  margin-top: 0.45rem;
+  padding: 0.55rem 0.7rem;
+  background: rgba(201, 162, 39, 0.04);
+  border-radius: 5px;
+  border-left: 3px solid var(--accent-gold);
+}
+.secret-block.has-secret { transition: filter 0.28s ease; }
+.secret-block.is-blurred { filter: blur(6px); user-select: none; cursor: pointer; }
+.secret-block.is-blurred::after {
+  content: 'SECRET';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--accent-gold);
+  color: #fff;
+  padding: 0.18rem 0.45rem;
+  border-radius: 3px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.secret-block.revealed { filter: blur(0); cursor: default; }
+.secret-block.revealed::after { display: none; }

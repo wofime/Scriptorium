@@ -1,0 +1,32 @@
+/* Encyclopedie et glossaire */
+
+/* ===== Encyclopédie / Glossaire ===== */
+.encyclopedia-list, .glossary-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.encyclopedia-item, .glossary-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 7px;
+  padding: 0.8rem 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.encyclopedia-content, .glossary-content { flex: 1; }
+.encyclopedia-title, .glossary-term {
+  font-family: 'Spectral', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+.encyclopedia-cat {
+  display: inline-block;
+  padding: 0.08rem 0.38rem;
+  border-radius: 3px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: 0.35rem;
+}
+.encyclopedia-cat.race { background: var(--cat-race-bg); color: var(--cat-race); }
+.encyclopedia-cat.langue { background: var(--cat-langue-bg); color: var(--cat-langue); }
+.encyclopedia-desc, .glossary-def { color: var(--fg-secondary); font-size: 0.85rem; margin-top: 0.3rem; line-height: 1.42; }

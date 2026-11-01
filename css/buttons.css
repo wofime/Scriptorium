@@ -1,0 +1,38 @@
+/* Boutons et zone secrete du formulaire */
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.52rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-family: 'Spectral', serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-copper) 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(201, 162, 39, 0.28);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(201, 162, 39, 0.35); }
+.btn-secondary { background: transparent; color: var(--fg-secondary); border: 1px solid var(--border-medium); }
+.btn-secondary:hover { background: rgba(44, 36, 24, 0.04); }
+[data-theme="dark"] .btn-secondary:hover { background: rgba(232, 223, 211, 0.04); }
+.btn-danger { background: transparent; color: #a04040; border: 1px solid rgba(160, 64, 64, 0.25); }
+.btn-danger:hover { background: rgba(160, 64, 64, 0.08); }
+.btn-icon { padding: 0.3rem; border-radius: 4px; }
+
+.secret-section {
+  background: rgba(139, 105, 20, 0.05);
+  border: 1px dashed rgba(201, 162, 39, 0.22);
+  border-radius: 5px;
+  padding: 0.7rem;
+  margin-top: 0.45rem;
+}
+.secret-section .form-label { color: var(--accent-sepia); display: block; margin-top: 0.3rem; }
